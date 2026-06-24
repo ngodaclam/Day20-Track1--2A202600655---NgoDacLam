@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Return & Refund Assistant — Slide Deck</title>
+  <style>
+    :root {
+      --orange: #ee4d2d;
+      --orange-2: #ff7a45;
+      --orange-3: #ffb08a;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --soft: #fff4ef;
+      --cream: #fffaf7;
+      --card: rgba(255,255,255,.86);
+      --line: rgba(238,77,45,.16);
+      --green: #0f9f6e;
+      --blue: #2f80ed;
+      --red: #dc2626;
+      --shadow: 0 22px 70px rgba(86, 38, 20, .16);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(238,77,45,.20), transparent 30%),
+        radial-gradient(circle at 88% 72%, rgba(255,122,69,.18), transparent 32%),
+        linear-gradient(135deg, #fff7f1 0%, #fffdfb 50%, #f8fafc 100%);
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: 48px 64px;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      animation: fade .35s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+      z-index: 2;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      color: var(--orange);
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      box-shadow: 0 12px 28px rgba(238,77,45,.25);
+    }
+
+    .badge {
+      background: rgba(238,77,45,.08);
+      color: var(--orange);
+      border: 1px solid rgba(238,77,45,.18);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      z-index: 2;
+      margin-top: 22px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 86px);
+      line-height: .96;
+      letter-spacing: -.075em;
+      color: #21140f;
+    }
+
+    h2 {
+      font-size: clamp(36px, 4.5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      color: #21140f;
+    }
+
+    h3 {
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    .lead {
+      font-size: clamp(19px, 2.1vw, 28px);
+      color: #475569;
+      line-height: 1.45;
+      max-width: 980px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .accent { color: var(--orange); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(238,77,45,.13);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .card.soft {
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,244,239,.84));
+    }
+
+    .stat {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat .num {
+      font-size: 48px;
+      letter-spacing: -.055em;
+      font-weight: 950;
+      color: var(--orange);
+    }
+
+    .stat .label {
+      color: #334155;
+      font-weight: 820;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .stat .desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--orange);
+      font-weight: 950;
+      flex: none;
+    }
+
+    .list-item strong {
+      display: block;
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 3px;
+    }
+
+    .list-item span {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .quote {
+      position: relative;
+      padding: 34px 34px 34px 42px;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+      font-weight: 850;
+      color: #21140f;
+      background: linear-gradient(135deg, #ffffff, #fff3ee);
+      border: 1px solid rgba(238,77,45,.16);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote::before {
+      content: "“";
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      font-size: 96px;
+      color: rgba(238,77,45,.20);
+      line-height: 1;
+    }
+
+    .persona {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 38% 32%, #fff 0 8%, transparent 9%),
+        linear-gradient(135deg, var(--orange), var(--orange-2));
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      box-shadow: 0 22px 50px rgba(238,77,45,.25);
+    }
+
+    .canvas-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    .canvas-table td {
+      padding: 18px 20px;
+      background: rgba(255,255,255,.84);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      line-height: 1.45;
+      vertical-align: top;
+    }
+
+    .canvas-table td:first-child {
+      border-left: 1px solid var(--line);
+      border-radius: 18px 0 0 18px;
+      color: var(--orange);
+      font-weight: 900;
+      width: 22%;
+      white-space: nowrap;
+    }
+
+    .canvas-table td:last-child {
+      border-right: 1px solid var(--line);
+      border-radius: 0 18px 18px 0;
+      color: #475569;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .flow-node {
+      flex: 1;
+      min-height: 118px;
+      padding: 18px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(238,77,45,.15);
+      box-shadow: 0 12px 36px rgba(86,38,20,.09);
+    }
+
+    .flow-node strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .flow-node span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .arrow {
+      color: var(--orange);
+      font-weight: 950;
+      font-size: 26px;
+    }
+
+    .phone {
+      width: 320px;
+      min-height: 610px;
+      border-radius: 48px;
+      background: #111827;
+      padding: 12px;
+      box-shadow: 0 32px 88px rgba(15,23,42,.32);
+      margin: auto;
+      transform: rotate(1.5deg);
+    }
+
+    .phone-screen {
+      height: 586px;
+      border-radius: 38px;
+      background: #fffaf7;
+      overflow: hidden;
+      padding: 18px;
+      position: relative;
+    }
+
+    .phone-bar {
+      height: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .phone-title {
+      margin-top: 14px;
+      font-size: 21px;
+      font-weight: 950;
+      letter-spacing: -.035em;
+      color: #21140f;
+    }
+
+    .phone-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .phone-card {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid rgba(238,77,45,.14);
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 10px 24px rgba(86,38,20,.08);
+    }
+
+    .phone-btn {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      color: white;
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 16px 28px rgba(238,77,45,.25);
+    }
+
+    .mini-product {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .product-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      font-size: 32px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .check {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      color: white;
+      font-weight: 950;
+    }
+
+    .check.pending {
+      background: white;
+      color: var(--orange);
+      border: 2px solid var(--orange);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .metric-box {
+      border-radius: 24px;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      min-height: 144px;
+    }
+
+    .metric-box .small-label {
+      color: var(--orange);
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -.035em;
+      margin-bottom: 9px;
+    }
+
+    .metric-box span {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 360px;
+    }
+
+    .rung {
+      background: linear-gradient(180deg, var(--orange-2), var(--orange));
+      border-radius: 18px 18px 10px 10px;
+      padding: 12px 8px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 16px 35px rgba(238,77,45,.18);
+    }
+
+    .rung strong {
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    .rung span {
+      margin-top: 8px;
+      font-size: 10px;
+      opacity: .9;
+      line-height: 1.15;
+    }
+
+    .hook-cycle {
+      width: 520px;
+      height: 520px;
+      position: relative;
+      margin: auto;
+    }
+
+    .cycle-center {
+      position: absolute;
+      inset: 170px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .cycle-item {
+      position: absolute;
+      width: 200px;
+      min-height: 112px;
+      border-radius: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 32px rgba(86,38,20,.10);
+      padding: 17px;
+    }
+
+    .cycle-item strong {
+      display: block;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .cycle-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .c1 { left: 160px; top: 0; }
+    .c2 { right: 0; top: 185px; }
+    .c3 { left: 160px; bottom: 0; }
+    .c4 { left: 0; top: 185px; }
+
+    .event-map {
+      display: grid;
+      gap: 10px;
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 280px 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .event-row > div {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(238,77,45,.12);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .event-row.header > div {
+      background: var(--orange);
+      color: white;
+      font-weight: 900;
+    }
+
+    .event-row .event-name {
+      color: var(--orange);
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .big-number {
+      font-size: 110px;
+      line-height: .85;
+      letter-spacing: -.09em;
+      font-weight: 980;
+      color: var(--orange);
+    }
+
+    .formula {
+      background: #111827;
+      color: white;
+      border-radius: 24px;
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 17px;
+      line-height: 1.6;
+      box-shadow: 0 22px 60px rgba(15,23,42,.22);
+    }
+
+    .formula .hl { color: #ffb08a; }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(8px);
+      opacity: .55;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      right: -110px;
+      top: 90px;
+      background: rgba(238,77,45,.10);
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      left: -100px;
+      bottom: 30px;
+      background: rgba(255,122,69,.09);
+    }
+
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+      padding: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(238,77,45,.16);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px rgba(86,38,20,.12);
+    }
+
+    .controls button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      background: var(--soft);
+      color: var(--orange);
+      font-weight: 950;
+      font-size: 18px;
+    }
+
+    .controls button:hover {
+      background: var(--orange);
+      color: white;
+    }
+
+    .counter {
+      min-width: 64px;
+      text-align: center;
+      color: #475569;
+      font-weight: 850;
+      font-size: 14px;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--orange-2));
+      z-index: 80;
+      transition: width .25s ease;
+    }
+
+    .hint {
+      position: fixed;
+      right: 24px;
+      bottom: 32px;
+      color: var(--muted);
+      font-size: 12px;
+      z-index: 45;
+    }
+
+    @media (max-width: 960px) {
+      .slide { padding: 34px 28px 84px; overflow-y: auto; }
+      .slide.active { display: block; }
+      .content, .two-col, .three-col, .four-col, .metric-grid { display: grid; grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+      h2 { font-size: 34px; }
+      .phone { width: 280px; min-height: 520px; }
+      .phone-screen { height: 496px; }
+      .event-row { grid-template-columns: 1fr; }
+      .flow { display: grid; }
+      .arrow { text-align: center; transform: rotate(90deg); }
+      .ladder { grid-template-columns: 1fr 1fr; height: auto; }
+      .rung { height: 160px !important; }
+      .hook-cycle { width: 100%; height: auto; display: grid; gap: 12px; }
+      .cycle-center, .cycle-item { position: static; width: auto; min-height: auto; }
+      .hint { display: none; }
+    }
+
+    @media print {
+      html, body { height: auto; overflow: visible; background: white; }
+      .slide { position: relative; display: grid !important; page-break-after: always; width: 100vw; height: 100vh; }
+      .controls, .hint, .progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <main class="deck" id="deck">
+
+    <section class="slide active">
+      <div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div>
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">AI</span> Day 20 Lab</div>
+        <div class="badge">Retention • Engagement • Habit Loop</div>
+      </div>
+      <div class="content two-col">
+        <div>
+          <h1>AI Return & Refund Assistant</h1>
+          <p class="lead" style="margin-top:24px">
+            Prototype và metric framework cho use case <strong>trả hàng & hoàn tiền khi mua hàng online</strong>.
+          </p>
+          <div class="four-col" style="margin-top:34px">
+            <div class="stat card">
+              <div class="num">1</div>
+              <div class="label">Use case chính</div>
+              <div class="desc">Xử lý vấn đề sau khi nhận hàng.</div>
+            </div>
+            <div class="stat card">
+              <div class="num">4</div>
+              <div class="label">Kịch bản demo</div>
+              <div class="desc">2 tương tác, 2 recovery.</div>
+            </div>
+            <div class="stat card">
+              <div class="num">90d</div>
+              <div class="label">Active window</div>
+              <div class="desc">Theo eligible case.</div>
+            </div>
+            <div class="stat card">
+              <div class="num">NSM</div>
+              <div class="label">Resolved cases</div>
+              <div class="desc">Có xác nhận hài lòng.</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-bar"><span>09:41</span><span>5G 🔋</span></div>
+            <div class="phone-title">Chi tiết đơn hàng</div>
+            <div class="phone-sub">Entry point khi người dùng gặp vấn đề với sản phẩm đã nhận.</div>
+            <div class="phone-card mini-product">
+              <div class="product-img">🎧</div>
+              <div>
+                <strong>Tai nghe Bluetooth X2</strong>
+                <p class="muted" style="font-size:12px;margin-top:5px">Đã giao • Còn 5 ngày hỗ trợ</p>
+              </div>
+            </div>
+            <div class="phone-card">
+              <strong style="color:var(--orange)">AI gợi ý</strong>
+              <p class="muted" style="font-size:13px;line-height:1.45;margin-top:8px">
+                Tôi có thể kiểm tra điều kiện, hướng dẫn bằng chứng và tạo yêu cầu hoàn tiền.
+              </p>
+            </div>
+            <div class="phone-btn">Tôi gặp vấn đề với đơn hàng này</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>AI Return & Refund Assistant</span><span>01</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">01</span> Problem</div>
+        <div class="badge">Customer Retention Canvas</div>
+      </div>
+      <div class="content two-col">
+        <div>
+          <h2>Vấn đề không chỉ là “trả hàng”</h2>
+          <p class="lead" style="margin-top:22px">
+            User đang cần một lời đảm bảo: <strong>có được hoàn tiền không, cần làm gì, và bao lâu xong?</strong>
+          </p>
+          <div class="quote" style="margin-top:34px">
+            Tôi nhận hàng bị lỗi/sai/thiếu, nhưng không biết mình có được trả hàng hoặc hoàn tiền không.
+          </div>
+        </div>
+        <div class="card soft">
+          <h3>Current friction</h3>
+          <div class="list" style="margin-top:20px">
+            <div class="list-item"><div class="icon">1</div><div><strong>Chính sách dài</strong><span>User không biết mình còn hạn hay đủ điều kiện không.</span></div></div>
+            <div class="list-item"><div class="icon">2</div><div><strong>Chọn lý do khó</strong><span>Dễ chọn sai, dẫn tới bị từ chối.</span></div></div>
+            <div class="list-item"><div class="icon">3</div><div><strong>Bằng chứng mơ hồ</strong><span>Không biết ảnh/video nào là hợp lệ.</span></div></div>
+            <div class="list-item"><div class="icon">4</div><div><strong>Không rõ timeline</strong><span>User phải chờ và dễ chuyển sang CSKH.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Problem framing</span><span>02</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">02</span> Persona</div>
+        <div class="badge">Who / Why / Alternative</div>
+      </div>
+      <div class="content two-col">
+        <div class="card persona">
+          <div class="avatar">🛍️</div>
+          <div>
+            <h3>Người mua online thường xuyên</h3>
+            <p class="muted" style="line-height:1.55;margin-top:10px">
+              Mua hàng 2–6 lần/tháng, không rành chính sách từng ngành hàng, muốn xử lý nhanh khi nhận phải hàng lỗi/sai/thiếu.
+            </p>
+          </div>
+        </div>
+        <div class="list">
+          <div class="list-item"><div class="icon">✓</div><div><strong>The Why</strong><span>Bảo vệ quyền lợi, lấy lại tiền hoặc đổi đúng sản phẩm mà không phải tranh cãi.</span></div></div>
+          <div class="list-item"><div class="icon">↺</div><div><strong>The Alternative</strong><span>Tự đọc chính sách, chat shop, gọi tổng đài, gửi ticket thủ công hoặc bỏ cuộc.</span></div></div>
+          <div class="list-item"><div class="icon">!</div><div><strong>Anti-persona</strong><span>Seller, CSKH nội bộ, user gian lận hoàn tiền, case pháp lý/phức tạp.</span></div></div>
+        </div>
+      </div>
+      <div class="foot"><span>Customer Retention Canvas</span><span>03</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">03</span> Canvas</div>
+        <div class="badge">Tóm tắt use case</div>
+      </div>
+      <div class="content">
+        <h2>Customer Retention Canvas</h2>
+        <table class="canvas-table">
+          <tr><td>The Problem</td><td>Không biết có được trả hàng/hoàn tiền không, cần bằng chứng gì và bao lâu nhận lại tiền.</td></tr>
+          <tr><td>The Persona</td><td>Người mua online thường xuyên, gặp vấn đề sau khi nhận hàng và muốn xử lý nhanh.</td></tr>
+          <tr><td>Anti-persona</td><td>Seller, CSKH nội bộ, người gian lận, case ngoài chính sách hoặc điều tra phức tạp.</td></tr>
+          <tr><td>The Why</td><td>Bảo vệ quyền lợi, lấy lại tiền/đổi đúng sản phẩm, giảm tranh cãi và thời gian chờ.</td></tr>
+          <tr><td>The Alternative</td><td>Đọc chính sách, chat shop, gọi tổng đài, gửi ticket thủ công, hoặc bỏ cuộc.</td></tr>
+          <tr><td>The Frequency</td><td>Irregular / Quarterly: không đều, thường theo sự cố đơn hàng.</td></tr>
+        </table>
+      </div>
+      <div class="foot"><span>Canvas cần hoàn thành</span><span>04</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">04</span> Core Action</div>
+        <div class="badge">First Value</div>
+      </div>
+      <div class="content two-col">
+        <div>
+          <h2>Core action phải chứng minh user đã nhận value</h2>
+          <p class="lead" style="margin-top:22px">
+            Không phải mở màn hình. Không phải đọc chính sách. Value thật xuất hiện khi request hợp lệ được tạo.
+          </p>
+        </div>
+        <div class="card soft">
+          <div class="big-number">01</div>
+          <h3 style="margin-top:18px">Submit valid return/refund request</h3>
+          <p class="muted" style="line-height:1.55;margin-top:12px">
+            User chọn đơn hàng, mô tả vấn đề, AI kiểm tra điều kiện, user cung cấp đủ bằng chứng và xác nhận phương án.
+          </p>
+          <div class="formula" style="margin-top:18px">
+            event = <span class="hl">valid_return_refund_request_created</span><br>
+            when = return_request_id created
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Core Action & Active User</span><span>05</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">05</span> Frequency</div>
+        <div class="badge">Retention metric</div>
+      </div>
+      <div class="content two-col">
+        <div class="three-col" style="align-items:stretch">
+          <div class="stat card">
+            <div class="num">1–2</div>
+            <div class="label">lần/năm</div>
+            <div class="desc">Casual buyer: mua ít, ít phát sinh trả/hoàn.</div>
+          </div>
+          <div class="stat card">
+            <div class="num">2–3</div>
+            <div class="label">tháng/lần</div>
+            <div class="desc">Regular buyer: tần suất hợp lý nhất để đo.</div>
+          </div>
+          <div class="stat card">
+            <div class="num">1–2</div>
+            <div class="label">lần/tháng</div>
+            <div class="desc">Heavy buyer: nhiều đơn, rủi ro lỗi cao hơn.</div>
+          </div>
+        </div>
+        <div>
+          <h2>Không ép DAU/WAU</h2>
+          <p class="lead" style="margin-top:22px">
+            Trả hàng không phải hành vi hằng ngày. Metric đúng phải đo theo lần user có <strong>eligible case</strong> tiếp theo.
+          </p>
+          <div class="formula" style="margin-top:24px">
+            Reuse Rate =<br>
+            <span class="hl">users reuse AI at next eligible case</span><br>
+            / users with next eligible case in 180d
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Natural Frequency & Retention Metric</span><span>06</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">06</span> Prototype Flow</div>
+        <div class="badge">Onboarding → First Core Action</div>
+      </div>
+      <div class="content">
+        <h2>Redesigned journey</h2>
+        <div class="flow" style="margin-top:30px">
+          <div class="flow-node"><strong>1. Entry</strong><span>Tôi gặp vấn đề với đơn hàng này</span></div>
+          <div class="arrow">→</div>
+          <div class="flow-node"><strong>2. AI Onboarding</strong><span>Không cần đọc chính sách dài</span></div>
+          <div class="arrow">→</div>
+          <div class="flow-node"><strong>3. Minimum setup</strong><span>Chọn vấn đề hoặc nhập một câu</span></div>
+          <div class="arrow">→</div>
+          <div class="flow-node"><strong>4. AI check</strong><span>Điều kiện + bằng chứng cần gửi</span></div>
+          <div class="arrow">→</div>
+          <div class="flow-node"><strong>5. Core action</strong><span>Gửi request hợp lệ</span></div>
+        </div>
+        <div class="card soft" style="margin-top:32px">
+          <h3>Aha moment</h3>
+          <p class="lead" style="font-size:24px;margin-top:10px">
+            “Yêu cầu của bạn đã được tạo. Bạn không cần gửi lại thông tin. Chúng tôi sẽ cập nhật trạng thái tại đây.”
+          </p>
+        </div>
+      </div>
+      <div class="foot"><span>Redesigned onboarding</span><span>07</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">07</span> Before / After</div>
+        <div class="badge">Friction giảm mạnh</div>
+      </div>
+      <div class="content two-col">
+        <div class="card">
+          <h3>Before</h3>
+          <div class="list" style="margin-top:18px">
+            <div class="list-item"><div class="icon">8–10</div><div><strong>Bước tới core action</strong><span>Đọc chính sách, chọn lý do, điền mô tả, tải bằng chứng.</span></div></div>
+            <div class="list-item"><div class="icon">5–10’</div><div><strong>Time to first core action</strong><span>Dễ bỏ cuộc ở chính sách hoặc upload sai.</span></div></div>
+            <div class="list-item"><div class="icon">?</div><div><strong>Value chưa rõ</strong><span>Chờ shop/sàn phản hồi mới biết có được xử lý không.</span></div></div>
+          </div>
+        </div>
+        <div class="card soft">
+          <h3>After</h3>
+          <div class="list" style="margin-top:18px">
+            <div class="list-item"><div class="icon">5–6</div><div><strong>Bước chính</strong><span>AI tự kiểm tra điều kiện và chỉ hỏi phần còn thiếu.</span></div></div>
+            <div class="list-item"><div class="icon">2–4’</div><div><strong>Time to first core action</strong><span>Flow ngắn hơn, bằng chứng được hướng dẫn rõ.</span></div></div>
+            <div class="list-item"><div class="icon">✓</div><div><strong>Value hiện ngay</strong><span>User có mã yêu cầu, timeline và bước tiếp theo.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Before / After comparison</span><span>08</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">08</span> Recovery</div>
+        <div class="badge">Ask • Act • Don’t Act</div>
+      </div>
+      <div class="content three-col">
+        <div class="card">
+          <h3>Interaction 1</h3>
+          <p class="muted" style="line-height:1.55;margin-top:10px">
+            Sản phẩm bị lỗi: AI yêu cầu video, kiểm tra chính sách, đề xuất trả hàng rồi hoàn tiền.
+          </p>
+          <div class="badge" style="margin-top:18px;display:inline-block">Ask + Act</div>
+        </div>
+        <div class="card">
+          <h3>Interaction 2</h3>
+          <p class="muted" style="line-height:1.55;margin-top:10px">
+            Giao sai hàng: AI đối chiếu thông tin đơn hàng, hỏi user muốn đổi hay hoàn tiền.
+          </p>
+          <div class="badge" style="margin-top:18px;display:inline-block">Ask</div>
+        </div>
+        <div class="card soft">
+          <h3>Recovery</h3>
+          <p class="muted" style="line-height:1.55;margin-top:10px">
+            Ảnh mờ hoặc quá hạn trả hàng: AI không tự gửi request, hướng dẫn upload lại hoặc chuyển bảo hành/CSKH.
+          </p>
+          <div class="badge" style="margin-top:18px;display:inline-block">Don’t Act</div>
+        </div>
+      </div>
+      <div class="foot"><span>Recovery paths</span><span>09</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">09</span> Measurement</div>
+        <div class="badge">Ladder</div>
+      </div>
+      <div class="content">
+        <h2>Measurement Ladder</h2>
+        <div class="ladder" style="margin-top:30px">
+          <div class="rung" style="height:125px"><strong>Exposure</strong><span>Entry impression</span></div>
+          <div class="rung" style="height:155px"><strong>Intent</strong><span>Flow start</span></div>
+          <div class="rung" style="height:185px"><strong>Qualification</strong><span>Eligibility completed</span></div>
+          <div class="rung" style="height:215px"><strong>Evidence</strong><span>Evidence completed</span></div>
+          <div class="rung" style="height:245px"><strong>Core Action</strong><span>Valid request created</span></div>
+          <div class="rung" style="height:275px"><strong>Resolution</strong><span>Refund resolved</span></div>
+          <div class="rung" style="height:305px"><strong>Satisfaction</strong><span>User confirmed</span></div>
+          <div class="rung" style="height:335px"><strong>Retention</strong><span>Reuse at next case</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>Measurement Ladder</span><span>10</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">10</span> North Star</div>
+        <div class="badge">Input Metrics</div>
+      </div>
+      <div class="content two-col">
+        <div>
+          <h2>North Star Metric</h2>
+          <p class="lead" style="margin-top:20px">
+            <strong>Resolved Return/Refund Cases with User Confirmation</strong>
+          </p>
+          <div class="formula" style="margin-top:24px">
+            North Star =<br>
+            resolved return/refund cases<br>
+            + <span class="hl">user confirms useful/satisfied</span>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-box"><div class="small-label">Input</div><strong>Return Flow Start Rate</strong><span>Entry point có đúng nhu cầu không.</span></div>
+          <div class="metric-box"><div class="small-label">Input</div><strong>Evidence Completion Rate</strong><span>AI hướng dẫn bằng chứng có hiệu quả không.</span></div>
+          <div class="metric-box"><div class="small-label">Input</div><strong>Valid Request Created Rate</strong><span>User có tới core action không.</span></div>
+          <div class="metric-box"><div class="small-label">Trade-off</div><strong>Fraud / Invalid Request Rate</strong><span>Tránh tối ưu quá đà cho automation.</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>North Star & Input Metrics</span><span>11</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">11</span> Nature vs Nurture</div>
+        <div class="badge">Habit đúng</div>
+      </div>
+      <div class="content two-col">
+        <div class="card">
+          <h3>Nature</h3>
+          <p class="lead" style="font-size:24px;margin-top:16px">
+            User chỉ cần dùng khi có một đơn hàng phát sinh vấn đề.
+          </p>
+          <p class="muted" style="line-height:1.55;margin-top:16px">
+            Đây là recovery behavior, không phải thói quen hằng ngày.
+          </p>
+        </div>
+        <div class="card soft">
+          <h3>Nurture</h3>
+          <p class="lead" style="font-size:24px;margin-top:16px">
+            Không push “hãy trả hàng”. Chỉ nhắc đúng lúc.
+          </p>
+          <div class="list" style="margin-top:20px">
+            <div class="list-item"><div class="icon">⏱</div><div><strong>Nhắc trước hạn</strong><span>Kiểm tra hàng, bổ sung bằng chứng, gửi hàng trả.</span></div></div>
+            <div class="list-item"><div class="icon">✓</div><div><strong>Habit đúng</strong><span>Khi có vấn đề, user dùng AI Assistant đầu tiên.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Nature, Nurture & Hook</span><span>12</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">12</span> Hook Review</div>
+        <div class="badge">Không ép habit giả</div>
+      </div>
+      <div class="content two-col">
+        <div class="hook-cycle">
+          <div class="cycle-center">Contextual Habit<br/>không phải daily habit</div>
+          <div class="cycle-item c1"><strong>Trigger</strong><span>Nhận hàng lỗi, push nhắc bổ sung bằng chứng.</span></div>
+          <div class="cycle-item c2"><strong>Action</strong><span>Chọn vấn đề hoặc nhập một câu ngắn.</span></div>
+          <div class="cycle-item c3"><strong>Reward</strong><span>Biết bước tiếp theo, có mã yêu cầu, giảm lo lắng.</span></div>
+          <div class="cycle-item c4"><strong>Investment</strong><span>Upload bằng chứng, xác nhận, đánh giá kết quả.</span></div>
+        </div>
+        <div>
+          <h2>Hook phù hợp theo ngữ cảnh</h2>
+          <p class="lead" style="margin-top:22px">
+            Không ai muốn trả hàng thường xuyên. Sản phẩm nên tạo niềm tin để user nhớ dùng AI khi vấn đề thật sự xảy ra.
+          </p>
+        </div>
+      </div>
+      <div class="foot"><span>Hook Model Review</span><span>13</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">13</span> Tracking</div>
+        <div class="badge">Event map</div>
+      </div>
+      <div class="content">
+        <h2>Metric Tracking Requirement</h2>
+        <div class="event-map" style="margin-top:26px">
+          <div class="event-row header"><div>Event</div><div>Khi nào ghi nhận</div><div>Properties chính</div></div>
+          <div class="event-row"><div class="event-name">return_flow_started</div><div>User bấm vào flow trả hàng/hoàn tiền.</div><div>user_id, order_id, entry_point, timestamp</div></div>
+          <div class="event-row"><div class="event-name">eligibility_check_completed</div><div>AI kiểm tra xong điều kiện.</div><div>eligible, policy_reason, days_since_delivery</div></div>
+          <div class="event-row"><div class="event-name">evidence_uploaded</div><div>User tải ảnh/video bằng chứng.</div><div>evidence_type, file_count, quality_score</div></div>
+          <div class="event-row"><div class="event-name">return_request_submitted</div><div>User gửi yêu cầu hợp lệ.</div><div>request_id, solution_type, is_valid</div></div>
+          <div class="event-row"><div class="event-name">refund_completed</div><div>Case hoàn tất hoàn tiền.</div><div>refund_amount, refund_time</div></div>
+        </div>
+      </div>
+      <div class="foot"><span>Tracking & dedup</span><span>14</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">14</span> Demo Path</div>
+        <div class="badge">≤ 8 phút</div>
+      </div>
+      <div class="content two-col">
+        <div class="card soft">
+          <h3>Main demo: hoàn tiền thành công</h3>
+          <div class="timeline" style="margin-top:20px">
+            <div class="time-row"><div class="check">1</div><div><strong>Order Detail</strong><p class="muted">User bấm “Tôi gặp vấn đề với đơn hàng này”.</p></div></div>
+            <div class="time-row"><div class="check">2</div><div><strong>AI Check</strong><p class="muted">Chọn sản phẩm lỗi, AI kiểm tra điều kiện.</p></div></div>
+            <div class="time-row"><div class="check">3</div><div><strong>Evidence</strong><p class="muted">Upload ảnh/video, AI xác nhận đủ.</p></div></div>
+            <div class="time-row"><div class="check">4</div><div><strong>Core Action</strong><p class="muted">Gửi request RF123456.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <h2>Kết luận</h2>
+          <p class="lead" style="margin-top:20px">
+            Value không nằm ở việc tạo nhiều request, mà nằm ở việc <strong>case được xử lý xong và user xác nhận hài lòng</strong>.
+          </p>
+          <div class="formula" style="margin-top:26px">
+            Core Action → Resolution → Satisfaction → Reuse at next eligible case
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Demo path & conclusion</span><span>15</span></div>
+    </section>
+
+  </main>
+
+  <div class="controls">
+    <button onclick="prevSlide()" aria-label="Previous">‹</button>
+    <div class="counter" id="counter">1 / 15</div>
+    <button onclick="nextSlide()" aria-label="Next">›</button>
+  </div>
+  <div class="hint">Dùng ← → để chuyển slide • Ctrl+P để in PDF</div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+      location.hash = `slide-${current + 1}`;
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+      if (e.key === 'Home') showSlide(0);
+      if (e.key === 'End') showSlide(slides.length - 1);
+    });
+
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) showSlide(Number(hashMatch[1]) - 1);
+    else showSlide(0);
+  </script>
+</body>
+</html>
