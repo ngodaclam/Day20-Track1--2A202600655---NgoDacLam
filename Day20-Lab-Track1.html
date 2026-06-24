@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 20 Lab - Retention, Engagement & Habit Loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ee4d2d;
+            --primary-light: #ff7337;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --bg-body: #f6f6f6;
+            --bg-container: #ffffff;
+            --border-color: #eaeaea;
+            --table-header-bg: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--bg-container);
+            padding: 50px 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background: #fff0ed;
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #222;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: #444;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        p, li {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #222;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .highlight-col {
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+            width: 25%;
+        }
+
+        code {
+            background-color: #f1f3f5;
+            color: #d63384;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .note-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #0d6efd;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .note-box p {
+            margin-bottom: 0;
+            color: #444;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Day 20 Lab — Retention, Engagement & Habit Loop</h1>
+        <div class="meta-info">
+            <div><span class="meta-badge">Sản phẩm</span> Shopee AI Support Agent (HCAI Design)</div>
+            <div><span class="meta-badge">Use case</span> Yêu Cầu Đổi Trả / Hoàn Tiền Tự Động</div>
+        </div>
+    </header>
+
+    <section>
+        <h2>Bài 1 — Hành vi tự nhiên và Use Case</h2>
+        <h3>1. Customer Retention Canvas — Use Case</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col">Thành phần</th>
+                        <th>Câu trả lời của nhóm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">The Problem</td>
+                        <td>"Tôi cảm thấy mệt mỏi và mất thời gian khi phải điền đơn khiếu nại, chat và chờ đợi nhân viên hỗ trợ phản hồi mỗi khi nhận phải hàng vỡ/hỏng hoặc sai size trên Shopee."</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">The Persona</td>
+                        <td>Người mua hàng thường xuyên trên Shopee (Frequent Shopper), vừa nhận được một đơn hàng bị lỗi/sai sót và muốn lấy lại tiền nhanh nhất có thể.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Anti-persona</td>
+                        <td>Người bán hàng (Seller) hoặc Người mua hàng muốn khiếu nại các vấn đề phức tạp ngoài chính sách (đơn hàng giá trị quá lớn > 5 triệu).</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">The Why</td>
+                        <td>Muốn nhận lại tiền hoàn ngay lập tức, tiết kiệm thời gian chờ đợi và tránh thủ tục rườm rà.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">The Alternative</td>
+                        <td>Điền form trả hàng thủ công dài dòng trên app, chat với nhân viên CSKH qua Live Chat và chờ 1-3 ngày làm việc để được duyệt.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">The Frequency</td>
+                        <td><strong>Irregular / Quarterly (Không đều / Vài tháng 1 lần).</strong> Tần suất đổi trả phụ thuộc vào tỷ lệ đơn hàng lỗi, thường rất thấp (chỉ vài phần trăm). Một user có thể gặp vấn đề này vài tháng một lần hoặc thậm chí cả năm mới gặp một lần.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Bài 2 — Từ Use Case tới Retention Metric</h2>
+        <h3>2. Core Action</h3>
+        <ul>
+            <li><strong>Core job của use case là gì?</strong> Xử lý yêu cầu đổi trả/hoàn tiền nhanh chóng.</li>
+            <li><strong>Core action là gì?</strong> Bấm nút <strong>"Xác nhận hoàn tiền"</strong> trên form nháp do AI đề xuất.</li>
+            <li><strong>Vì sao action này cho thấy user nhận được value?</strong> Vì hành động này xác nhận quy trình kiểm tra lỗi tự động của AI đã hoàn tất và thành công, người dùng biết chắc chắn yêu cầu của họ đã được duyệt và tiền sẽ được hoàn lại ngay.</li>
+            <li><strong>Khi nào action được tính là đã xảy ra?</strong> Khi user bấm nút xác nhận và hệ thống hiển thị thông báo duyệt thành công.</li>
+        </ul>
+
+        <h3>3. Định nghĩa Active User</h3>
+        <p>Một user được tính là active khi <strong>hoàn thành ít nhất một yêu cầu hoàn tiền tự động qua AI</strong> trong <strong>một quý (Quarterly)</strong>.</p>
+
+        <h3>4. Chọn Retention Metric theo Natural Frequency</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col">Thành phần</th>
+                        <th>Câu trả lời</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Persona và use case</td>
+                        <td>Người mua hàng Shopee cần yêu cầu hoàn tiền tự động do lỗi sản phẩm.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Natural frequency</td>
+                        <td>Irregular / Quarterly (Không đều / Hàng quý)</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Core action</td>
+                        <td>Bấm "Xác nhận hoàn tiền" do AI đề xuất.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Active user definition</td>
+                        <td>Hoàn thành 1 lần "Xác nhận hoàn tiền" qua AI trong 1 quý.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Retention metric</td>
+                        <td><strong>Quarterly Active Users (QAU)</strong> hoặc <strong>Quarterly Cohort Retention</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Vì sao metric phù hợp?</td>
+                        <td>Không ai muốn mua hàng lỗi hằng ngày hay hằng tuần. Tần suất xảy ra sự cố đổi trả tự nhiên rất thưa. Ép dùng DAU hay WAU cho tính năng Support là vô lý. QAU phản ánh đúng chu kỳ mua sắm và tỷ lệ rủi ro đơn hàng của một người dùng thông thường.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Bài 3 — Onboarding tới First Core Action</h2>
+        <h3>5. Audit prototype Ngày 18 (Friction Audit)</h3>
+        <div class="note-box">
+            <p><strong>Current-State Journey:</strong><br>
+            <code>Entry point</code> &rarr; <code>Onboarding screen (Hiểu quy định/giới hạn AI)</code> &rarr; <code>Setup: Bấm "Bắt Đầu Yêu Cầu"</code> &rarr; <code>Chat: Chọn lý do (Hàng vỡ/sai size)</code> &rarr; <code>Setup: Tải ảnh bằng chứng lên</code> &rarr; <code>AI phân tích & ra form</code> &rarr; <code>First Core Action: Xác nhận hoàn tiền</code> &rarr; <code>Aha moment: Báo duyệt thành công</code>.</p>
+        </div>
+        
+        <p><strong>Friction Audit:</strong></p>
+        <ul>
+            <li>Màn hình Onboarding: <strong>Simplify</strong> (Chứa quá nhiều chữ, có thể rút gọn lại các ý chính bằng icon nổi bật để user đọc lướt nhanh hơn).</li>
+            <li>Chat hỏi lý do: <strong>Delay / Remove</strong> (AI có thể yêu cầu user tải ảnh lên luôn và tự phân tích lý do dựa vào hình ảnh và lịch sử đơn hàng, không cần hỏi trắc nghiệm lý do từ đầu).</li>
+        </ul>
+
+        <h3>6. Before/After Comparison</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col">Tiêu chí</th>
+                        <th>Before (Prototype Ngày 18)</th>
+                        <th>After (Redesigned)</th>
+                        <th>Vì sao thay đổi?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Số bước tới core action</td>
+                        <td>5 bước (Onboarding &rarr; Start &rarr; Chọn lý do &rarr; Up ảnh &rarr; Xác nhận)</td>
+                        <td>4 bước (Onboarding &rarr; Start &rarr; Up ảnh &rarr; Xác nhận)</td>
+                        <td>Bỏ bước chọn lý do thừa thãi, để AI tự nhận diện lý do từ ảnh, giảm số lần click.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Số trường phải nhập</td>
+                        <td>0 (nhưng phải click 3 lần)</td>
+                        <td>0 (chỉ click 2 lần)</td>
+                        <td>Tăng tốc độ TTV.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Permission trước core action</td>
+                        <td>Cho phép dùng Camera</td>
+                        <td>Cho phép dùng Camera</td>
+                        <td>Bắt buộc (Keep) để lấy bằng chứng.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Time to First Core Action</td>
+                        <td>~15-20 giây</td>
+                        <td>~10-15 giây</td>
+                        <td>User được đưa thẳng vào phần cung cấp bằng chứng nhanh hơn.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Time to Value</td>
+                        <td>~20-25 giây</td>
+                        <td>~15-20 giây</td>
+                        <td>Giảm text ở Onboarding và bỏ qua bước hỏi lý do giúp tới Value nhanh hơn.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Bài 4 — Measurement Ladder và North Star Metric</h2>
+        <h3>7. Đặt metric vào Measurement Ladder</h3>
+        <ul>
+            <li><strong>Visitor / Traffic:</strong> Số user truy cập vào tính năng AI Support.</li>
+            <li><strong>Activation:</strong> Số user hoàn thành First Core Action (Bấm xác nhận hoàn tiền lần đầu).</li>
+            <li><strong>Core Action:</strong> Tỷ lệ số đơn hoàn tiền được AI tự động duyệt thành công.</li>
+            <li><strong>Retention:</strong> Tỷ lệ user tiếp tục chọn dùng AI Support (thay vì Live Chat nhân viên) cho lần đổi trả/khiếu nại tiếp theo.</li>
+            <li><strong>Revenue/Cost Saving:</strong> Chi phí CSKH (Operation Cost) tiết kiệm được nhờ AI.</li>
+        </ul>
+
+        <h3>8. North Star Metric và Input Metrics</h3>
+        <ul>
+            <li><strong>North Star Metric:</strong> <strong>Tỷ lệ yêu cầu hoàn tiền được giải quyết tự động thành công (Automated Resolution Rate - ARR)</strong>.
+                <ul>
+                    <li><em>Vì sao?</em> Thể hiện rõ giá trị tạo ra: User được hoàn tiền nhanh, Công ty tiết kiệm chi phí nhân sự CSKH.</li>
+                </ul>
+            </li>
+            <li><strong>Input Metrics:</strong>
+                <ul>
+                    <li><code>AI Opt-in Rate</code> (Tỷ lệ user đồng ý sử dụng AI thay vì đợi CSKH thật).</li>
+                    <li><code>AI Recognition Accuracy Rate</code> (Tỷ lệ AI nhận diện đúng lỗi từ hình ảnh/mô tả).</li>
+                    <li><code>Form Confirmation Rate</code> (Tỷ lệ user đồng ý với đề xuất hoàn tiền của AI và bấm xác nhận).</li>
+                </ul>
+            </li>
+            <li><strong>Leading / Lagging Indicators:</strong>
+                <ul>
+                    <li><em>Leading:</em> AI Recognition Accuracy Rate (Nhận diện càng đúng thì khả năng giải quyết thành công càng cao).</li>
+                    <li><em>Lagging:</em> Automated Resolution Rate, CSAT (Sự hài lòng của khách hàng).</li>
+                </ul>
+            </li>
+            <li><strong>Trade-off:</strong> Cố gắng tăng Automation Rate (duyệt tự động quá nhiều) có thể dẫn đến <strong>tăng rủi ro gian lận (Fraud/Abuse)</strong>, làm tăng thiệt hại tài chính cho công ty nếu AI duyệt sai cho các đơn hàng không thực sự lỗi.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Bài 5 — Nature, Nurture và Habit Loop</h2>
+        <h3>9. Nature vs Nurture</h3>
+        <ul>
+            <li><strong>Nature (Nhịp tự nhiên):</strong> Vấn đề (hàng lỗi) xảy ra rất thưa thớt, vài tháng hoặc cả năm một lần. Hành vi đổi trả là một quá trình <strong>phục hồi trải nghiệm xấu (Recovery)</strong>.</li>
+            <li><strong>Nurture:</strong> Không thể "nurture" user bằng cách ép họ đổi trả hàng nhiều lần. 
+                <ul>
+                    <li><em>Hoạt động nurture phù hợp:</em> Mở rộng use case của "Shopee AI Agent" sang các nhu cầu có tần suất cao hơn (ví dụ: AI tư vấn chọn size quần áo trước khi mua, AI theo dõi đơn hàng) để user quen với việc tương tác với AI Agent.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>10. Hook Model</h3>
+        <p><strong>Kiểm tra sản phẩm có thực sự cần habit không?</strong></p>
+        <ul>
+            <li><strong>Trả lời:</strong> <strong>KHÔNG.</strong></li>
+            <li><strong>Giải thích:</strong> Hành vi khiếu nại, đổi trả hàng lỗi là hành vi user <strong>KHÔNG BAO GIỜ muốn lặp lại</strong>. Tần suất quá thấp và mang ý nghĩa tiêu cực (sự cố mua sắm). Việc áp dụng Hook Model để tạo thói quen (Habit) khiếu nại hàng lỗi là hoàn toàn phi logic và đi ngược lại lợi ích của cả user lẫn business.</li>
+            <li><strong>Kết luận:</strong> <strong>Không ép một habit loop giả tạo cho tính năng này.</strong> Thay vào đó, tập trung thiết kế luồng giải quyết vấn đề cực kỳ trơn tru, dứt khoát (giải quyết xong là đóng app) để mang lại trải nghiệm WOW, tăng lòng trung thành với nền tảng (Platform Loyalty).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Bài 6 — Metric Tracking Requirement</h2>
+        <h3>11. Bảng định nghĩa metric & Bảng yêu cầu tracking event</h3>
+        
+        <div class="note-box">
+            <p><strong>Metric: Automated Resolution Rate (ARR)</strong><br>
+            <strong>Định nghĩa:</strong> Tỷ lệ % các yêu cầu hỗ trợ được AI giải quyết tự động hoàn toàn (không cần chuyển giao sang nhân viên thật) trên tổng số yêu cầu gửi tới AI.</p>
+        </div>
+
+        <p><strong>Danh sách Tracking Event:</strong></p>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col" style="background-color: #e9ecef;">Event name</th>
+                        <th style="background-color: #e9ecef; color:#0d6efd; font-weight:700;">ai_support_started</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Ghi nhận khi nào?</td>
+                        <td>Khi user bấm nút "Bắt Đầu Yêu Cầu" ở màn hình Onboarding của AI.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">User identity</td>
+                        <td><code>user_id</code>, <code>order_id</code></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Properties</td>
+                        <td><code>scenario_type</code> (vỡ, sai size, v.v...)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col" style="background-color: #e9ecef;">Event name</th>
+                        <th style="background-color: #e9ecef; color:#0d6efd; font-weight:700;">ai_evidence_uploaded</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Ghi nhận khi nào?</td>
+                        <td>Khi user tải lên hình ảnh bằng chứng lỗi thành công.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">User identity</td>
+                        <td><code>user_id</code>, <code>order_id</code></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Properties</td>
+                        <td><code>image_clarity_score</code>, <code>detected_issue_type</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col" style="background-color: #e9ecef;">Event name</th>
+                        <th style="background-color: #e9ecef; color:#198754; font-weight:700;">ai_refund_confirmed (Core Action)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Ghi nhận khi nào?</td>
+                        <td>Khi user bấm "Xác nhận hoàn tiền" trên form đề xuất của AI.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">User identity</td>
+                        <td><code>user_id</code>, <code>order_id</code></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Properties</td>
+                        <td><code>refund_amount</code>, <code>refund_reason</code></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Tránh ghi trùng</td>
+                        <td>Vô hiệu hóa nút sau khi bấm (loading state), debounce, kiểm tra status đơn hàng backend không tạo event lần 2 nếu đơn đã ở trạng thái "refunded".</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="highlight-col" style="background-color: #e9ecef;">Event name</th>
+                        <th style="background-color: #e9ecef; color:#dc3545; font-weight:700;">ai_escalated_to_human</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-col">Ghi nhận khi nào?</td>
+                        <td>Khi user bấm "Gặp nhân viên hỗ trợ" hoặc AI tự động chuyển giao khi có lỗi không chắc chắn.</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">User identity</td>
+                        <td><code>user_id</code>, <code>order_id</code></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-col">Properties</td>
+                        <td><code>escalation_reason</code> (dwell_time, low_confidence, user_requested)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="text-align:center; font-style:italic; color:#666; margin-top:20px;">
+            (Automated Resolution Rate = <code>ai_refund_confirmed</code> / (<code>ai_refund_confirmed</code> + <code>ai_escalated_to_human</code>))
+        </p>
+
+    </section>
+</div>
+
+</body>
+</html>
